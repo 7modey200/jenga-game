@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جينقا برستيج</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: url('https://i.postimg.cc/VNMGJYCG/IMG-8449.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: #ffffff;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 2200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+            display: grid;
+            grid-template-columns: 1fr 2.5fr 1fr;
+            gap: 30px;
+        }
+
+        /* أنيميشن الخلفية */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: rgba(210, 180, 140, 0.4);
+            opacity: 0.3;
+            border-radius: 50%;
+            animation: float 3s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) translateX(0);
+            }
+            50% {
+                transform: translateY(-25px) translateX(15px);
+            }
+        }
+
+        /* الترويسة */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            grid-column: 1 / -1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .title {
+            font-size: 6rem;
+            font-weight: 900;
+            color: #f8e3c8;
+            margin-bottom: 5px;
+            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.7);
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: #d2b48c;
+            margin-bottom: 20px;
+        }
+
+        /* الأعمدة الجانبية للاعبين */
+        .player-column {
+            background: linear-gradient(to bottom, rgba(58, 37, 6, 0.9), rgba(42, 28, 5, 0.9));
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7);
+            padding: 30px;
+            border: 5px solid #6b4423;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            height: fit-content;
+        }
+
+        .player-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #6b4423;
+        }
+
+        .player-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(to right, #6b4423, #5d3a0e);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            border: 3px solid #d2b48c;
+        }
+
+        .player-info {
+            flex: 1;
+        }
+
+        .player-name {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #f5f5dc;
+        }
+
+        .player-status {
+            font-size: 1.4rem;
+            color: #d2b48c;
+        }
+
+        /* بطاقات اللعبة */
+        .card {
+            background: linear-gradient(to right, rgba(58, 37, 6, 0.9), rgba(42, 28, 5, 0.9));
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7);
+            padding: 35px;
+            margin-bottom: 30px;
+            border: 5px solid #6b4423;
+            color: #ffffff;
+        }
+
+        .card-title {
+            font-size: 3rem;
+            color: #f5f5dc;
+            text-align: center;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        /* تصميم جديد لإدخال أسماء اللاعبين */
+        .players-row {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .player-input-container {
+            flex: 1;
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            top: 28px;
+            right: 25px;
+            color: #d2b48c;
+            font-size: 2rem;
+            z-index: 2;
+        }
+
+        .player-input {
+            width: 100%;
+            padding: 30px 80px 30px 30px;
+            font-size: 1.7rem;
+            font-weight: bold;
+            color: white;
+            background: linear-gradient(to right, #3a2506, #2a1c05);
+            border-radius: 25px;
+            border: 4px solid #6b4423;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .player-input:focus {
+            border-color: #d2b48c;
+            box-shadow: 0 0 15px rgba(210, 180, 140, 0.9);
+            transform: scale(1.02);
+        }
+
+        .player-input::placeholder {
+            color: #a88c65;
+        }
+
+        /* الأزرار */
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 25px;
+            font-size: 2rem;
+            font-weight: bold;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(to right, #6b4423, #5d3a0e);
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(to right, #7a512e, #6b4423);
+            transform: scale(1.05);
+        }
+
+        .btn-danger {
+            background: linear-gradient(to right, #8B4513, #A0522D);
+        }
+
+        .btn-danger:hover {
+            background: linear-gradient(to right, #A0522D, #CD853F);
+            transform: scale(1.05);
+        }
+
+        .btn:disabled {
+            background: linear-gradient(to right, #1c1c1c, #2a2a2a);
+            cursor: not-allowed;
+            transform: none;
+            color: #aaaaaa;
+        }
+
+        /* حالة اللعبة */
+        .game-status {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .player-turn {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #f5f5dc;
+            text-shadow: 0 0 15px rgba(245, 245, 220, 0.8);
+        }
+
+        .timer {
+            font-size: 4rem;
+            font-weight: bold;
+            color: #f5f5dc;
+        }
+
+        .timer.warning {
+            color: #ff6b6b;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        /* القوى الخاصة */
+        .power-card {
+            background: linear-gradient(to bottom right, #2a1c05, #3a2506);
+            border-radius: 25px;
+            padding: 30px;
+            border: 5px solid #6b4423;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+            color: #ffffff;
+            margin-bottom: 20px;
+        }
+
+        .power-title {
+            font-size: 2rem;
+            color: #f5f5dc;
+            text-align: center;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .power-btn {
+            width: 100%;
+            padding: 20px;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        .power-btn:disabled {
+            background: linear-gradient(to right, #1c1c1c, #2a2a2a);
+            cursor: not-allowed;
+            color: #888888;
+        }
+
+        .power-steal {
+            background: linear-gradient(to right, #765432, #876543);
+        }
+
+        .power-steal:hover:not(:disabled) {
+            background: linear-gradient(to right, #876543, #987654);
+            transform: scale(1.05);
+        }
+
+        /* برج الجينقا */
+        .tower-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+            position: relative;
+            height: 750px;
+        }
+
+        .level {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 5px;
+            align-items: center;
+        }
+
+        .block {
+            width: 130px;
+            height: 50px;
+            background: linear-gradient(135deg, #8B4513 0%, #A0522D 100%);
+            border: 3px solid #654321;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.6);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .block.horizontal {
+            width: 130px;
+        }
+
+        .block.vertical {
+            width: 45px;
+        }
+
+        .block:hover {
+            transform: scale(1.15);
+            box-shadow: 0 0 25px #d2b48c;
+            border-color: #d2b48c;
+            z-index: 10;
+        }
+
+        .block.shake {
+            animation: shake 0.5s ease infinite;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0) rotate(0deg); }
+            25% { transform: translateX(-4px) rotate(-3deg); }
+            75% { transform: translateX(4px) rotate(3deg); }
+        }
+
+        .block.falling {
+            animation: fall 0.4s ease forwards;
+        }
+
+        @keyframes fall {
+            to {
+                opacity: 0.5;
+                transform: translateY(15px) scale(0.8) rotate(45deg);
+            }
+        }
+
+        /* الرسائل المتحركة */
+        .animate-bounce {
+            animation: bounce 1s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .animate-pulse {
+            animation: pulse 2s infinite;
+        }
+
+        /* اللاعب النشط */
+        .active-player {
+            box-shadow: 0 0 25px #d2b48c;
+            border: 5px solid #d2b48c;
+        }
+
+        /* نظام التحديات والعقوبات */
+        .challenges-punishments-section {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+            grid-column: 1 / -1;
+        }
+
+        .challenges-container, .punishments-container {
+            flex: 1;
+            background: linear-gradient(to bottom, rgba(58, 37, 6, 0.9), rgba(42, 28, 5, 0.9));
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7);
+            padding: 30px;
+            border: 5px solid #6b4423;
+            color: #ffffff;
+            display: none;
+        }
+
+        .challenges-container.show, .punishments-container.show {
+            display: block;
+        }
+
+        .challenges-title, .punishments-title {
+            font-size: 2rem;
+            color: #f5f5dc;
+            text-align: center;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .challenges-grid, .punishments-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .challenge-item, .punishment-item {
+            width: 60px;
+            height: 60px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            user-select: none;
+        }
+
+        .challenge-item {
+            background-color: #2a0a3a;
+            border: 2px solid #ff00e7;
+            box-shadow: 0 0 10px rgba(255, 0, 231, 0.3);
+            color: #f0f;
+        }
+
+        .challenge-item.selected {
+            background-color: #004a59;
+            color: #002026;
+            cursor: not-allowed;
+            box-shadow: 0 0 5px rgba(255, 0, 231, 0.1);
+        }
+
+        .punishment-item {
+            background-color: #0a273a;
+            border: 2px solid #00ffe7;
+            box-shadow: 0 0 10px rgba(0, 255, 231, 0.3);
+            color: #0ff;
+        }
+
+        .punishment-item.selected {
+            background-color: #004a59;
+            color: #002026;
+            cursor: not-allowed;
+            box-shadow: 0 0 5px rgba(0, 255, 231, 0.1);
+        }
+
+        .challenge-item:hover:not(.selected) {
+            transform: scale(1.1);
+            box-shadow: 0 0 20px rgba(255, 0, 231, 0.6);
+        }
+
+        .punishment-item:hover:not(.selected) {
+            transform: scale(1.1);
+            box-shadow: 0 0 20px rgba(0, 255, 231, 0.6);
+        }
+
+        .counter {
+            text-align: center;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+
+        .challenges-counter {
+            color: #ff00e7;
+        }
+
+        .punishments-counter {
+            color: #00ffe7;
+        }
+
+        .toggle-btn {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 10px;
+        }
+
+        .toggle-challenges-btn {
+            background: linear-gradient(45deg, #ff44ff, #ff66ff);
+            color: white;
+        }
+
+        .toggle-punishments-btn {
+            background: linear-gradient(45deg, #44ffff, #66ffff);
+            color: #003333;
+        }
+
+        .toggle-challenges-btn:hover {
+            background: linear-gradient(45deg, #ff66ff, #ff44ff);
+            transform: scale(1.05);
+        }
+
+        .toggle-punishments-btn:hover {
+            background: linear-gradient(45deg, #66ffff, #44ffff);
+            transform: scale(1.05);
+        }
+
+        .reset-btn {
+            padding: 12px 25px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: white;
+            width: 100%;
+        }
+
+        .reset-challenges-btn {
+            background: linear-gradient(45deg, #ff44ff, #ff66ff);
+        }
+
+        .reset-punishments-btn {
+            background: linear-gradient(45deg, #44ffff, #66ffff);
+            color: #003333;
+        }
+
+        .reset-challenges-btn:hover {
+            background: linear-gradient(45deg, #ff66ff, #ff44ff);
+        }
+
+        .reset-punishments-btn:hover {
+            background: linear-gradient(45deg, #66ffff, #44ffff);
+        }
+
+        /* مودال التحديات والعقوبات */
+        .challenge-modal, .punishment-modal {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.85);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            display: none;
+        }
+
+        .challenge-modal-content {
+            background: #bc00d4;
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 0 30px #ff00f0;
+            color: #47003f;
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+
+        .punishment-modal-content {
+            background: #00bcd4;
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 0 30px #00fff0;
+            color: #003f47;
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+
+        .challenge-modal-content button {
+            margin-top: 20px;
+            background: #47003f;
+            color: #ff00f0;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .punishment-modal-content button {
+            margin-top: 20px;
+            background: #003f47;
+            color: #00fff0;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        /* responsive design */
+        @media (max-width: 1800px) {
+            .container {
+                grid-template-columns: 1fr 3fr 1fr;
+            }
+            
+            .title {
+                font-size: 5rem;
+            }
+        }
+
+        @media (max-width: 1400px) {
+            .container {
+                grid-template-columns: 1fr;
+                max-width: 1000px;
+            }
+            
+            .player-column {
+                order: 3;
+            }
+            
+            .tower-container {
+                height: 650px;
+            }
+
+            .block {
+                width: 120px;
+                height: 45px;
+            }
+
+            .block.horizontal {
+                width: 120px;
+            }
+
+            .block.vertical {
+                width: 40px;
+            }
+
+            .challenges-punishments-section {
+                flex-direction: column;
+            }
+
+            .challenges-grid, .punishments-grid {
+                grid-template-columns: repeat(10, 1fr);
+            }
+
+            .challenge-item, .punishment-item {
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 15px;
+            }
+            
+            .title { 
+                font-size: 3.5rem; 
+            }
+            
+            .player-turn { 
+                font-size: 2rem; 
+            }
+            
+            .timer { 
+                font-size: 3rem; 
+            }
+            
+            .card-title { 
+                font-size: 2.2rem; 
+            }
+            
+            .btn { 
+                font-size: 1.6rem; 
+                padding: 20px; 
+            }
+            
+            .player-input {
+                font-size: 1.4rem;
+                padding: 22px 65px 22px 22px;
+            }
+            
+            .input-icon {
+                font-size: 1.6rem;
+                top: 22px;
+                right: 18px;
+            }
+            
+            .tower-container {
+                height: 500px;
+            }
+            
+            .block {
+                width: 100px;
+                height: 35px;
+                font-size: 16px;
+            }
+            
+            .block.horizontal {
+                width: 100px;
+            }
+            
+            .block.vertical {
+                width: 32px;
+            }
+
+            .challenges-grid, .punishments-grid {
+                grid-template-columns: repeat(5, 1fr);
+            }
+
+            .challenge-item, .punishment-item {
+                width: 45px;
+                height: 45px;
+                font-size: 1rem;
+            }
+        }
+
+        .controls-section {
+            text-align: center;
+            margin: 20px 0;
+            grid-column: 1 / -1;
+        }
+        .logo {
+    width: 200px;  /* غيّر الرقم حسب رغبتك */
+    height: 200px;
+}
+
+.logo {
+    border-radius: 20px; /* أو 0px للمربع الكامل */
+}
+
+.logo-container {
+    position: fixed;
+    top: 5px;
+    left: 20px;
+    z-index: 1000;
+}
+
+.logo {
+    width: 150px;
+    height: 150px;
+}
+    </style>
+</head>
+<body>
+    <!-- جسيمات الخلفية -->
+    <div class="particles" id="particles"></div>
+
+    <div class="container">
+        <!-- الترويسة -->
+        <div class="header">
+            <h1 class="title">جينقا برستيج</h1>
+            <div class="subtitle"></div>
+        </div>
+
+        <!-- العمود الأيسر للاعب 1 -->
+        <div class="player-column" id="player1-column">
+            <div class="player-header">
+                <div class="player-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="player-info">
+                    <div class="player-name" id="player1-name-display">اللاعب 1</div>
+                    <div class="player-status" id="player1-status">في الانتظار</div>
+                </div>
+            </div>
+
+            <div class="power-card">
+                <h3 class="power-title">القوى الخاصة</h3>
+                <button class="power-btn power-steal" id="p1-steal">
+                    <i class="fas fa-bolt"></i>
+                    سرقة دور (<span id="p1-steal-count">1</span>)
+                </button>
+            </div>
+        </div>
+
+        <div class="logo-container">
+    <img src="https://i.postimg.cc/dV2gjnj2/ARB3.png" alt="لوجو جينقا برستيج" class="logo">
+    <div class="logo-text"></div>
+</div>
+
+        <!-- القسم الأوسط للعبة -->
+        <div class="main-game-area">
+            <!-- إدخال أسماء اللاعبين -->
+            <div class="card" id="player-setup">
+                <h2 class="card-title">أدخل أسماء اللاعبين</h2>
+                
+                <div class="players-row">
+                    <div class="player-input-container">
+                        <i class="input-icon fas fa-user"></i>
+                        <input type="text" class="player-input" id="player1-input" placeholder="اللاعب الأول">
+                    </div>
+                    
+                    <div class="player-input-container">
+                        <i class="input-icon fas fa-user"></i>
+                        <input type="text" class="player-input" id="player2-input" placeholder="اللاعب الثاني">
+                    </div>
+                </div>
+                
+                <button class="btn btn-primary" id="start-btn">
+                    <i class="fas fa-play"></i>
+                    ابدأ اللعبة
+                </button>
+            </div>
+
+            <!-- حالة اللعبة -->
+            <div class="card" id="game-status" style="display: none;">
+                <div class="game-status">
+                    <div class="player-turn" id="player-turn">دور <span id="current-player">اللاعب 1</span></div>
+                    <div class="timer" id="timer">30</div>
+                </div>
+            </div>
+
+            <!-- برج الجينقا -->
+            <div class="tower-container" id="tower-container" style="display: none;"></div>
+
+            <!-- زر إعادة اللعبة -->
+            <div style="text-align: center; margin-bottom: 40px; display: none;" id="reset-section">
+                <button class="btn btn-danger" id="reset-btn">
+                    <i class="fas fa-forward"></i>
+                    معركة جديدة
+                </button>
+            </div>
+        </div>
+
+        <!-- العمود الأيمن للاعب 2 -->
+        <div class="player-column" id="player2-column">
+            <div class="player-header">
+                <div class="player-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="player-info">
+                    <div class="player-name" id="player2-name-display">اللاعب 2</div>
+                    <div class="player-status" id="player2-status">في الانتظار</div>
+                </div>
+            </div>
+
+            <div class="power-card">
+                <h3 class="power-title">القوى الخاصة</h3>
+                <button class="power-btn power-steal" id="p2-steal">
+                    <i class="fas fa-bolt"></i>
+                    سرقة دور (<span id="p2-steal-count">1</span>)
+                </button>
+            </div>
+        </div>
+
+        <!-- أزرار التحكم بالتحديات والعقوبات -->
+        <div class="controls-section">
+            <button class="toggle-btn toggle-challenges-btn" id="toggle-challenges">
+                <i class="fas fa-gift"></i>
+                عرض الجوائز
+            </button>
+            <button class="toggle-btn toggle-punishments-btn" id="toggle-punishments">
+                <i class="fas fa-exclamation-triangle"></i>
+                عرض العقوبات
+            </button>
+        </div>
+
+        <!-- قسم الجوائز والعقوبات -->
+        <div class="challenges-punishments-section">
+            <!-- الجوائز-->
+            <div class="challenges-container" id="challenges-container">
+                <h3 class="challenges-title">
+                    <i class="fas fa-gift"></i>
+                    الجوائز
+                </h3>
+           <div class="counter challenges-counter" id="challenges-counter"> المتبقية: 20/20</div>
+                <div class="challenges-grid" id="challenges-grid"></div>
+                <button class="reset-btn reset-challenges-btn" id="reset-challenges">
+                    <i class="fas fa-redo"></i>
+                    إعادة تعيي الجوائز
+                </button>
+            </div>
+
+            <!-- العقوبات -->
+            <div class="punishments-container" id="punishments-container">
+                <h3 class="punishments-title">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    العقوبات
+                </h3>
+                <div class="counter punishments-counter" id="punishments-counter">العقوبات المتبقية: 20/20</div>
+                <div class="punishments-grid" id="punishments-grid"></div>
+                <button class="reset-btn reset-punishments-btn" id="reset-punishments">
+                    <i class="fas fa-redo"></i>
+                    إعادة تعيين العقوبات
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- مودال التحديات -->
+    <div class="challenge-modal" id="challenge-modal">
+        <div class="challenge-modal-content">
+            <p id="selected-challenge-text"></p>
+            <button onclick="closeChallengeModal()">حسناً</button>
+        </div>
+    </div>
+
+    <!-- مودال العقوبات -->
+    <div class="punishment-modal" id="punishment-modal">
+        <div class="punishment-modal-content">
+            <p id="selected-punishment-text"></p>
+            <button onclick="closePunishmentModal()">حسناً</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // الجوائز (20 تحدي)
+            const challengesText = [
+                "اختر لاعب يلعب بدلاً منك الدور القادم",
+                "احصل على دور إضافي",
+                "امنع اللاعب الآخر من استخدام القوى الخاصة دور واحد",
+                "اجعل اللاعب الآخر يلعب بعينين مغلقتين",
+                "احصل على 30 ثانية إضافية في دورك القادم",
+                "اختر قطعة للاعب الآخر ليزيلها",
+                "العب دورين متتاليين",
+                "اجعل اللاعب الآخر يستخدم يده الغير مهيمنة",
+                "احصل على معلومة عن أفضل قطعة للإزالة",
+                "بدّل الأدوار مع اللاعب الآخر",
+                "امنع اللاعب الآخر من رؤية البرج لـ 5 ثوان",
+                "اجعل اللاعب الآخر يعد من 10 إلى 1 بينما يلعب",
+                "احصل على فرصة لإلغاء سقوط البرج مرة واحدة",
+                "اجعل اللاعب الآخر يغني أثناء اللعب",
+                "العب والبرج مقلوب رأساً على عقب (تخيلي)",
+                "اجبر اللاعب الآخر على إزالة قطعتين",
+                "احصل على حق النقض لمرة واحدة",
+                "اجعل اللاعب الآخر يلعب وهو يرقص",
+                "غيّر قواعد الدور القادم كما تشاء",
+                "اجعل اللاعب الآخر يجيب على سؤال صعب قبل اللعب"
+            ];
+
+            // العقوبات (20 عقوبة)
+           const punishmentsText = [
+    "قلد المقطع",
+    "مرتده",
+    "مرتده",
+    "الجمهور يختار لك افتار",
+    "تسوي اعلان من اختيار الشات",
+    "تكتب فالشات العام واكتب يعالم انا احب كلان برستيج",
+    "قول هالكلمته خمس مرات",
+    "قول هالكلمته خمس مرات",
+    "قول شعر تونسي",
+    "سماح",
+    "غير اسمك من اختيار الشات",
+    "ارسل اخر صوره صورتها",
+    "سو لصق لاخر شي نسخته",
+    "اتصل على اي شخص وقول له اخطب لي",
+    "حط ايموجي عند اسمك اذا ولد مناكير / بنت ايموجي عضلات",
+    "غير لون اسمك من الكوماند بلون وردي",
+    "سماح",
+    "ارسل لليدر كلانك انك تبا تصير الليدر",
+    "اكتب بالشات العام ٣ مرات انا احب دورا",
+    "قول اعلان من اختيار الشات"
+];
+
+            let chosenChallenges = [];
+            let chosenPunishments = [];
+            let challengesVisible = false;
+            let punishmentsVisible = false;
+
+            // إنشاء جسيمات الخلفية
+            const particlesContainer = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                particle.style.animationDelay = `${Math.random() * 3}s`;
+                particle.style.animationDuration = `${2 + Math.random() * 2}s`;
+                particlesContainer.appendChild(particle);
+            }
+
+            // عناصر DOM
+            const playerSetup = document.getElementById('player-setup');
+            const gameStatus = document.getElementById('game-status');
+            const towerContainer = document.getElementById('tower-container');
+            const resetSection = document.getElementById('reset-section');
+            const startBtn = document.getElementById('start-btn');
+            const resetBtn = document.getElementById('reset-btn');
+            const player1Input = document.getElementById('player1-input');
+            const player2Input = document.getElementById('player2-input');
+            const currentPlayerEl = document.getElementById('current-player');
+            const timerEl = document.getElementById('timer');
+            
+            // عناصر اللاعبين
+            const player1Column = document.getElementById('player1-column');
+            const player2Column = document.getElementById('player2-column');
+            const player1NameDisplay = document.getElementById('player1-name-display');
+            const player2NameDisplay = document.getElementById('player2-name-display');
+            const player1Status = document.getElementById('player1-status');
+            const player2Status = document.getElementById('player2-status');
+
+            // عناصر التحديات والعقوبات
+            const toggleChallengesBtn = document.getElementById('toggle-challenges');
+            const togglePunishmentsBtn = document.getElementById('toggle-punishments');
+            const challengesContainer = document.getElementById('challenges-container');
+            const punishmentsContainer = document.getElementById('punishments-container');
+            const challengesGrid = document.getElementById('challenges-grid');
+            const punishmentsGrid = document.getElementById('punishments-grid');
+            const challengesCounter = document.getElementById('challenges-counter');
+            const punishmentsCounter = document.getElementById('punishments-counter');
+            const resetChallengesBtn = document.getElementById('reset-challenges');
+            const resetPunishmentsBtn = document.getElementById('reset-punishments');
+            const challengeModal = document.getElementById('challenge-modal');
+            const punishmentModal = document.getElementById('punishment-modal');
+
+            // حالة اللعبة
+            let gameState = {
+                blocks: [],
+                currentPlayer: 1,
+                gameOver: false,
+                winner: null,
+                steal: { player1: 1, player2: 1 },
+                timeLeft: 30,
+                isTimerActive: false,
+                extraTurns: 0,
+                towerFalling: false,
+                gameStarted: false,
+                playerNames: { player1: '', player2: '' },
+                timerInterval: null
+            };
+
+            // بناء شبكة التحديات
+            function buildChallengesGrid() {
+                challengesGrid.innerHTML = '';
+                challengesText.forEach((text, i) => {
+                    const item = document.createElement("div");
+                    item.classList.add("challenge-item");
+                    item.textContent = i + 1;
+                    item.title = text;
+                    
+                    if (chosenChallenges.includes(i)) {
+                        item.classList.add("selected");
+                    }
+                    
+                    item.onclick = () => {
+                        if (!chosenChallenges.includes(i)) {
+                            chosenChallenges.push(i);
+                            item.classList.add("selected");
+                            updateChallengesCounter();
+                            showChallengeModal(text);
+                        }
+                    };
+                    challengesGrid.appendChild(item);
+                });
+            }
+
+            // بناء شبكة العقوبات
+            function buildPunishmentsGrid() {
+                punishmentsGrid.innerHTML = '';
+                punishmentsText.forEach((text, i) => {
+                    const item = document.createElement("div");
+                    item.classList.add("punishment-item");
+                    item.textContent = i + 1;
+                    item.title = text;
+                    
+                    if (chosenPunishments.includes(i)) {
+                        item.classList.add("selected");
+                    }
+                    
+                    item.onclick = () => {
+                        if (!chosenPunishments.includes(i)) {
+                            chosenPunishments.push(i);
+                            item.classList.add("selected");
+                            updatePunishmentsCounter();
+                            showPunishmentModal(text);
+                        }
+                    };
+                    punishmentsGrid.appendChild(item);
+                });
+            }
+
+            // تحديث عداد التحديات
+            function updateChallengesCounter() {
+                const remaining = 20 - chosenChallenges.length;
+                challengesCounter.textContent = `الجوائز المتبقية: ${remaining}/20`;
+                
+                if (remaining === 0) {
+                    challengesCounter.textContent = "🎉 تم اختيار جميع الجوائز! 🎉";
+                    challengesCounter.style.color = "#ff66ff";
+                }
+            }
+
+            // تحديث عداد العقوبات
+            function updatePunishmentsCounter() {
+                const remaining = 20 - chosenPunishments.length;
+                punishmentsCounter.textContent = `العقوبات المتبقية: ${remaining}/20`;
+                
+                if (remaining === 0) {
+                    punishmentsCounter.textContent = "🎉 تم اختيار جميع العقوبات! 🎉";
+                    punishmentsCounter.style.color = "#66ffff";
+                }
+            }
+
+            // عرض مودال التحدي
+            function showChallengeModal(challengeText, playerName = '') {
+                const text = playerName 
+                    ? `تحدي ${playerName}: ${challengeText}`
+                    : `تحدي جديد: ${challengeText}`;
+                document.getElementById("selected-challenge-text").textContent = text;
+                challengeModal.style.display = "flex";
+            }
+
+            // عرض مودال العقوبة
+            function showPunishmentModal(punishmentText, playerName = '') {
+                const text = playerName 
+                    ? `عقوبة ${playerName}: ${punishmentText}`
+                    : `عقوبة جديدة: ${punishmentText}`;
+                document.getElementById("selected-punishment-text").textContent = text;
+                punishmentModal.style.display = "flex";
+            }
+
+            // إغلاق المودالات
+            window.closeChallengeModal = function() {
+                challengeModal.style.display = "none";
+            }
+
+            window.closePunishmentModal = function() {
+                punishmentModal.style.display = "none";
+            }
+
+            // تطبيق تحدي عشوائي - تم إزالة التفعيل التلقائي
+            function applyRandomChallenge(playerIdx) {
+                // تم إزالة التفعيل التلقائي، يمكن استخدام هذه الدالة يدويًا إذا لزم الأمر
+            }
+
+            // تطبيق عقوبة عشوائية - تم إزالة التفعيل التلقائي
+            function applyRandomPunishment(playerIdx) {
+                // تم إزالة التفعيل التلقائي، يمكن استخدام هذه الدالة يدويًا إذا لزم الأمر
+            }
+
+            // تبديل عرض التحديات
+            function toggleChallenges() {
+                challengesVisible = !challengesVisible;
+                if (challengesVisible) {
+                    challengesContainer.classList.add('show');
+                    toggleChallengesBtn.innerHTML = '<i class="fas fa-gift"></i> إخفاء الجوائز';
+                    if (punishmentsVisible) {
+                        punishmentsContainer.classList.remove('show');
+                        punishmentsVisible = false;
+                        togglePunishmentsBtn.innerHTML = '<i class="fas fa-exclamation-triangle"></i> عرض العقوبات';
+                    }
+                } else {
+                    challengesContainer.classList.remove('show');
+                    toggleChallengesBtn.innerHTML = '<i class="fas fa-gift"></i> عرض العقوبات و الجوائز';
+                }
+            }
+
+            // تبديل عرض العقوبات
+            function togglePunishments() {
+                punishmentsVisible = !punishmentsVisible;
+                if (punishmentsVisible) {
+                    punishmentsContainer.classList.add('show');
+                    togglePunishmentsBtn.innerHTML = '<i class="fas fa-exclamation-triangle"></i> إخفاء العقوبات';
+                    if (challengesVisible) {
+                        challengesContainer.classList.remove('show');
+                        challengesVisible = false;
+                        toggleChallengesBtn.innerHTML = '<i class="fas fa-gift"></i> عرض الجوائز';
+                    }
+                } else {
+                    punishmentsContainer.classList.remove('show');
+                    togglePunishmentsBtn.innerHTML = '<i class="fas fa-exclamation-triangle"></i> عرض العقوبات';
+                }
+            }
+
+            // إعادة تعيين التحديات
+            function resetAllChallenges() {
+                if (confirm("هل تريد إعادة تعيين جميع الجوائز والبدء من جديد؟")) {
+                    chosenChallenges = [];
+                    buildChallengesGrid();
+                    updateChallengesCounter();
+                }
+            }
+
+            // إعادة تعيين العقوبات
+            function resetAllPunishments() {
+                if (confirm("هل تريد إعادة تعيين جميع العقوبات والبدء من جديد؟")) {
+                    chosenPunishments = [];
+                    buildPunishmentsGrid();
+                    updatePunishmentsCounter();
+                }
+            }
+
+            // تهيئة الكتل
+            function initializeBlocks() {
+                const blocks = [];
+                let blockNumber = 1;
+                for (let level = 0; level < 15; level++) {
+                    for (let pos = 0; pos < 3; pos++) {
+                        blocks.push({
+                            id: `${level}-${pos}`,
+                            number: blockNumber++,
+                            level: level,
+                            position: pos,
+                            removed: false,
+                            direction: level % 2 === 0 ? 'horizontal' : 'vertical',
+                            shake: false,
+                            falling: false
+                        });
+                    }
+                }
+                gameState.blocks = blocks;
+                renderTower();
+            }
+
+            // عرض البرج
+            function renderTower() {
+                towerContainer.innerHTML = '';
+                
+                if (gameState.towerFalling) {
+                    // عرض سقوط البرج
+                    const fallingBlocks = gameState.blocks.filter(block => !block.removed);
+                    fallingBlocks.forEach((block, index) => {
+                        const fallingBlock = document.createElement('div');
+                        fallingBlock.classList.add('block', block.direction);
+                        fallingBlock.textContent = block.number;
+                        fallingBlock.style.position = 'absolute';
+                        fallingBlock.style.bottom = `${block.level * 50}px`;
+                        fallingBlock.style.left = '50%';
+                        fallingBlock.style.transform = 'translateX(-50%)';
+                        
+                        const fallDelay = index * 50 + Math.random() * 200;
+                        fallingBlock.style.animation = `fall ${2.5}s ease-in ${fallDelay}ms forwards`;
+                        
+                        towerContainer.appendChild(fallingBlock);
+                    });
+                    
+                    setTimeout(() => {
+                        gameState.gameOver = true;
+                        gameState.towerFalling = false;
+                        gameState.winner = gameState.currentPlayer === 1 ? 2 : 1;
+                        updateGameStatus();
+                    }, 2500);
+                } else {
+                    // عرض البرج العادي
+                    for (let level = 0; level < 15; level++) {
+                        const levelDiv = document.createElement('div');
+                        levelDiv.classList.add('level');
+                        levelDiv.style.bottom = `${level * 50}px`;
+                        
+                        const levelBlocks = gameState.blocks.filter(block => 
+                            block.level === level && !block.removed
+                        );
+                        
+                        levelBlocks.forEach(block => {
+                            const blockElement = document.createElement('div');
+                            blockElement.classList.add('block', block.direction);
+                            if (block.shake) blockElement.classList.add('shake');
+                            if (block.falling) blockElement.classList.add('falling');
+                            blockElement.textContent = block.number;
+                            blockElement.dataset.id = block.id;
+                            
+                            blockElement.addEventListener('click', () => removeBlock(block.id));
+                            blockElement.addEventListener('mouseenter', () => {
+                                if (!gameState.gameOver && !gameState.towerFalling && gameState.gameStarted) {
+                                    blockElement.style.transform = 'scale(1.15)';
+                                    blockElement.style.boxShadow = '0 0 25px #d2b48c';
+                                    blockElement.style.borderColor = '#d2b48c';
+                                    blockElement.style.zIndex = '10';
+                                }
+                            });
+                            blockElement.addEventListener('mouseleave', () => {
+                                if (!block.falling && !block.shake) {
+                                    blockElement.style.transform = '';
+                                    blockElement.style.boxShadow = '';
+                                    blockElement.style.borderColor = '';
+                                    blockElement.style.zIndex = '';
+                                }
+                            });
+                            
+                            levelDiv.appendChild(blockElement);
+                        });
+                        
+                        towerContainer.appendChild(levelDiv);
+                    }
+                }
+            }
+
+            // إزالة قطعة
+            function removeBlock(blockId) {
+                if (gameState.gameOver || gameState.towerFalling || !gameState.gameStarted) return;
+                
+                gameState.blocks = gameState.blocks.map(block => 
+                    block.id === blockId ? { ...block, falling: true } : block
+                );
+                renderTower();
+                
+                setTimeout(() => {
+                    gameState.blocks = gameState.blocks.map(block => 
+                        block.id === blockId ? { ...block, removed: true, falling: false } : block
+                    );
+                    
+                    // تم إزالة التفعيل العشوائي للعقوبات والجوائز
+                    // احتمال 10% لسقوط البرج فقط
+                    const random = Math.random();
+                    if (random < 0.10) {
+                        triggerTowerFall();
+                        return;
+                    }
+                    
+                    nextTurn();
+                }, 400);
+            }
+
+            // تفعيل سقوط البرج
+            function triggerTowerFall() {
+                gameState.towerFalling = true;
+                gameState.isTimerActive = false;
+                clearInterval(gameState.timerInterval);
+                renderTower();
+            }
+
+            // الدور التالي
+            function nextTurn() {
+                if (gameState.extraTurns > 0) {
+                    gameState.extraTurns--;
+                } else {
+                    gameState.currentPlayer = gameState.currentPlayer === 1 ? 2 : 1;
+                    gameState.timeLeft = 30;
+                }
+                gameState.isTimerActive = true;
+                updateGameStatus();
+                startTimer();
+            }
+
+            // استخدام سرقة الدور
+            function useSteal() {
+                const player = `player${gameState.currentPlayer}`;
+                if (gameState.steal[player] > 0) {
+                    gameState.steal[player]--;
+                    gameState.extraTurns = 1;
+                    updatePowersDisplay();
+                    updateGameStatus();
+                }
+            }
+
+            // بدء المؤقت
+            function startTimer() {
+                clearInterval(gameState.timerInterval);
+                
+                if (gameState.isTimerActive && !gameState.gameOver && !gameState.towerFalling) {
+                    gameState.timerInterval = setInterval(() => {
+                        if (gameState.timeLeft > 0) {
+                            gameState.timeLeft--;
+                            updateGameStatus();
+                        } else {
+                            handleTimeUp();
+                        }
+                    }, 1000);
+                }
+            }
+
+            // انتهاء الوقت
+            function handleTimeUp() {
+                clearInterval(gameState.timerInterval);
+                triggerTowerFall();
+            }
+
+            // تحديث واجهة حالة اللعبة
+            function updateGameStatus() {
+                const currentPlayerName = gameState.playerNames[`player${gameState.currentPlayer}`] || `اللاعب ${gameState.currentPlayer}`;
+                currentPlayerEl.textContent = currentPlayerName;
+                
+                timerEl.textContent = `${gameState.timeLeft}`;
+                if (gameState.timeLeft <= 10) {
+                    timerEl.classList.add('warning');
+                } else {
+                    timerEl.classList.remove('warning');
+                }
+                
+                if (gameState.currentPlayer === 1) {
+                    player1Column.classList.add('active-player');
+                    player2Column.classList.remove('active-player');
+                    player1Status.textContent = "دوره الآن";
+                    player2Status.textContent = "في الانتظار";
+                } else {
+                    player2Column.classList.add('active-player');
+                    player1Column.classList.remove('active-player');
+                    player1Status.textContent = "في الانتظار";
+                    player2Status.textContent = "دوره الآن";
+                }
+                
+                if (gameState.gameOver) {
+                    const winnerName = gameState.playerNames[`player${gameState.winner}`] || `اللاعب ${gameState.winner}`;
+                    currentPlayerEl.innerHTML = `<span class="animate-bounce">${winnerName} انتصر!</span>`;
+                    timerEl.style.display = 'none';
+                    
+                    if (gameState.winner === 1) {
+                        player1Status.textContent = "الفائز!";
+                        player2Status.textContent = "الخاسر";
+                    } else {
+                        player1Status.textContent = "الخاسر";
+                        player2Status.textContent = "الفائز!";
+                    }
+                }
+            }
+
+            // تحديث عرض القوى
+            function updatePowersDisplay() {
+                document.getElementById('p1-steal-count').textContent = gameState.steal.player1;
+                document.getElementById('p2-steal-count').textContent = gameState.steal.player2;
+            }
+
+            // إعادة تعيين اللعبة
+            function resetGame() {
+                clearInterval(gameState.timerInterval);
+                
+                gameState = {
+                    blocks: [],
+                    currentPlayer: 1,
+                    gameOver: false,
+                    winner: null,
+                    steal: { player1: 1, player2: 1 },
+                    timeLeft: 30,
+                    isTimerActive: false,
+                    extraTurns: 0,
+                    towerFalling: false,
+                    gameStarted: false,
+                    playerNames: gameState.playerNames,
+                    timerInterval: null
+                };
+                
+                playerSetup.style.display = 'block';
+                gameStatus.style.display = 'none';
+                towerContainer.style.display = 'none';
+                resetSection.style.display = 'none';
+                
+                player1Column.classList.remove('active-player');
+                player2Column.classList.remove('active-player');
+                player1Status.textContent = "في الانتظار";
+                player2Status.textContent = "في الانتظار";
+                
+                initializeBlocks();
+            }
+
+            // بدء اللعبة
+            function startGame() {
+                const player1Name = player1Input.value.trim();
+                const player2Name = player2Input.value.trim();
+                
+                if (player1Name && player2Name) {
+                    gameState.playerNames = {
+                        player1: player1Name,
+                        player2: player2Name
+                    };
+                    
+                    gameState.gameStarted = true;
+                    gameState.isTimerActive = true;
+                    
+                    player1NameDisplay.textContent = player1Name;
+                    player2NameDisplay.textContent = player2Name;
+                    
+                    playerSetup.style.display = 'none';
+                    gameStatus.style.display = 'block';
+                    towerContainer.style.display = 'flex';
+                    resetSection.style.display = 'block';
+                    
+                    initializeBlocks();
+                    updateGameStatus();
+                    updatePowersDisplay();
+                    startTimer();
+                }
+            }
+
+            // إعداد event listeners
+            startBtn.addEventListener('click', startGame);
+            resetBtn.addEventListener('click', resetGame);
+            
+            document.getElementById('p1-steal').addEventListener('click', useSteal);
+            document.getElementById('p2-steal').addEventListener('click', useSteal);
+
+            toggleChallengesBtn.addEventListener('click', toggleChallenges);
+            togglePunishmentsBtn.addEventListener('click', togglePunishments);
+            resetChallengesBtn.addEventListener('click', resetAllChallenges);
+            resetPunishmentsBtn.addEventListener('click', resetAllPunishments);
+
+            // تهيئة أولية
+            initializeBlocks();
+            buildChallengesGrid();
+            buildPunishmentsGrid();
+            updateChallengesCounter();
+            updatePunishmentsCounter();
+        });
+    </script>
+</body>
+</html>
